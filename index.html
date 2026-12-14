@@ -109,15 +109,26 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.75rem;
       font-size: 0.9rem;
     }
 
     .pubs li {
-      max-width: 38em;
-      padding-left: 1.4em;
-      text-indent: -1.4em;
+      display: grid;
+      grid-template-columns: 8.5em 1fr;
+      gap: 1rem;
+      max-width: 42em;
       color: var(--ink-soft);
+    }
+
+    .pub-meta {
+      color: var(--meta);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .pub-meta .pub-year {
+      display: block;
     }
 
     .pub-title {
@@ -261,7 +272,7 @@
         <h1>Henry Arthur</h1>
         <p class="role">M.Sc. Student, Cognitive Science — University of Trento (CIMeC) &amp; <a
             href="https://www.evlab.mit.edu/" target="_blank" rel="noopener">Ev's Language Lab, MIT</a></p>
-        <p class="bio">I am broadly interested in learning and reasoning in human and artificial intelligence, as well as contributing to a safer AI future. How can we measure model-human alignment, cognitively and normatively? How can we build reliable monitoring systems for agents that exceed human capabilities?</p>
+        <p class="bio">I am broadly interested in language/reasoning and AI safety. How can we measure model-human alignment, cognitively and normatively? How can we build reliable monitoring systems for agents that exceed human capabilities? To answer these questions I draw on tools from computer science, cognitive science, and philosophy.</p>
         <p class="bio">Currently I work with <a href="https://scholar.google.com/citations?user=Iwm9mC0AAAAJ&hl=it"
             target="_blank" rel="noopener">Andrea de Varda</a>, <a
             href="https://scholar.google.com/citations?user=w0NfsHsAAAAJ&hl=en" target="_blank" rel="noopener">Hope
@@ -286,9 +297,12 @@
       <section class="block">
         <h2>Publications</h2>
         <ul class="pubs">
-          <li><span class="pub-authors">Henry Arthur</span>. 2026. EMNLP Findings. <a class="pub-title"
-              href="https://aclanthology.org/2026.findings-emnlp.531/" target="_blank" rel="noopener">Thinking effort
-              aligns between humans and reasoning models in abductive reasoning</a>.</li>
+          <li>
+            <span class="pub-meta">EMNLP Findings<span class="pub-year">2026</span></span>
+            <span><span class="pub-authors">Henry Arthur</span>. <a class="pub-title"
+                href="https://aclanthology.org/2026.findings-emnlp.531/" target="_blank" rel="noopener">Thinking
+                effort aligns between humans and reasoning models in abductive reasoning</a>.</span>
+          </li>
         </ul>
       </section>
 
