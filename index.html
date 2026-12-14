@@ -121,8 +121,16 @@
     }
 
     .pub-title {
-      color: var(--ink);
+      color: var(--accent);
       font-style: italic;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .pub-title:hover,
+    .pub-title:focus-visible {
+      border-bottom-color: var(--accent);
     }
 
     .links {
@@ -278,11 +286,9 @@
       <section class="block">
         <h2>Publications</h2>
         <ul class="pubs">
-          <li><span class="pub-authors">Henry Arthur</span>. 2026. <span class="pub-title">Thinking effort aligns between
-              humans and reasoning models in abductive reasoning.</span> <span class="pub-venue">In Findings of the
-              Association for Computational Linguistics: EMNLP 2026. <a
-                href="https://aclanthology.org/2026.findings-emnlp.531/" target="_blank"
-                rel="noopener">ACL Anthology</a>.</span></li>
+          <li><span class="pub-authors">Henry Arthur</span>. 2026. EMNLP Findings. <a class="pub-title"
+              href="https://aclanthology.org/2026.findings-emnlp.531/" target="_blank" rel="noopener">Thinking effort
+              aligns between humans and reasoning models in abductive reasoning</a>.</li>
         </ul>
       </section>
 
