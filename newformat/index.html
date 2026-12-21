@@ -26,6 +26,8 @@
     max-width: 80vw;
     object-fit: contain;
     display: block;
+    /* Top rock sits left of the image center */
+    transform: translateX(1.6%);
   }
   /* 18px text, 65px from the bottom on a 1920x1080 page */
   .name {
@@ -38,6 +40,8 @@
     font-size: max(13px, 0.94vw);
     line-height: 1;
     letter-spacing: 0.074em;
+    /* Balances the spacing after the last letter */
+    padding-left: 0.074em;
     white-space: pre;
     color: #111111;
     text-decoration: none;
