@@ -12,28 +12,34 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; }
   body {
-    background: #e2e2e0;
+    background: #e2e2e1;
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="6" fill="%23ff3602"/></svg>') 7 7, auto;
   }
-  .cover {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .cover img {
-    height: min(68vh, 560px);
-    width: auto;
+  /* Keep the red dot over links too */
+  a { cursor: inherit; }
+  .cairn img {
+    height: min(59vh, 485px);
+    max-width: 80vw;
+    object-fit: contain;
     display: block;
   }
+  /* 24px text, 52px from the bottom on a 1920x1080 page */
   .name {
-    margin-top: 1.35rem;
+    position: absolute;
+    left: 50%;
+    bottom: 4.8vh;
+    transform: translateX(-50%);
     font-family: "Crimson Text", serif;
     font-weight: 400;
-    font-size: 1.05rem;
-    color: #2a2a28;
+    font-size: max(16px, 1.25vw);
+    line-height: 1;
+    letter-spacing: 0.074em;
+    white-space: pre;
+    color: #111111;
     text-decoration: none;
   }
   .name:hover {
@@ -42,9 +48,7 @@
 </style>
 </head>
 <body>
-  <div class="cover">
-    <img src="cairn.png" alt="Stacked stones">
-    <a class="name" href="menu.html">Henry Arthur</a>
-  </div>
+  <a class="cairn" href="menu.html" aria-label="Go to index"><img src="cairn.png" alt="Stacked stones"></a>
+  <a class="name" href="menu.html" aria-label="Henry Arthur">HENRY                ARTHUR</a>
 </body>
 </html>
