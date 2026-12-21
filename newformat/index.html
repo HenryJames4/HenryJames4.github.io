@@ -32,7 +32,8 @@
   /* 18px text, 65px from the bottom on a 1920x1080 page */
   .name {
     position: absolute;
-    left: 50%;
+    /* Halfway between the top and middle rock centers, scales with the image */
+    left: calc(50% + min(1.39vh, 11.4px));
     bottom: 6vh;
     transform: translateX(-50%);
     font-family: "Crimson Text", serif;
