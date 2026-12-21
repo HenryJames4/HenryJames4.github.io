@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henry Arthur</title>
+<link rel="icon" href="../favicon.ico">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: #e6e6e2;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover {
+    position: relative;
+    width: min(100vw, 160vh);
+    height: min(100vh, 62.5vw);
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .name {
+    position: absolute;
+    left: 57%;
+    bottom: 7%;
+    transform: translateX(-50%);
+    width: 28%;
+    height: 6%;
+    color: transparent;
+    font-size: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .name:hover {
+    outline: none;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <img src="cover.jpg" alt="Stacked stones">
+    <a class="name" href="menu.html">Henry Arthur</a>
+  </div>
+</body>
+</html>
