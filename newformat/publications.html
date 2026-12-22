@@ -7,7 +7,7 @@
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -25,7 +25,7 @@
   main {
     margin-left: 12vw;
     padding: 28vh 2rem 4rem 0;
-    max-width: 40rem;
+    max-width: 44rem;
   }
   section + section { margin-top: 2.4rem; }
   h2 {
@@ -37,8 +37,10 @@
     display: grid;
     grid-template-columns: 8em 1fr;
     gap: 1rem;
-    margin: 0;
+    align-items: baseline;
   }
+  .title { font-size: 1.2rem; font-style: italic; line-height: 1.3; }
+  .authors { font-size: 0.95rem; margin-top: 0.2rem; }
   .meta { font-size: 0.9rem; opacity: 0.65; }
   .meta span { display: block; }
   a { color: inherit; text-decoration: none; cursor: inherit; }
@@ -55,21 +57,30 @@
       <h2>Peer reviewed</h2>
       <div class="pub">
         <div class="meta">EMNLP Findings <span>2026</span></div>
-        <div>Henry Arthur. <a href="https://aclanthology.org/2026.findings-emnlp.531/" target="_blank" rel="noopener"><em>Thinking effort aligns between humans and reasoning models in abductive reasoning</em></a>.</div>
+        <div>
+          <div class="title"><a href="https://aclanthology.org/2026.findings-emnlp.531/" target="_blank" rel="noopener">Thinking effort aligns between humans and reasoning models in abductive reasoning</a></div>
+          <div class="authors"><b>Henry Arthur</b></div>
+        </div>
       </div>
     </section>
     <section>
       <h2>In review</h2>
       <div class="pub">
         <div class="meta">PNAS</div>
-        <div>Andrea de Varda, Henry Arthur, Andrew Lampinen, Ev Fedorenko. <em>Frontier AI models are diverging from human thinking</em>.</div>
+        <div>
+          <div class="title">Frontier AI models are diverging from human thinking</div>
+          <div class="authors">Andrea de Varda, <b>Henry Arthur</b>, Andrew Lampinen, Ev Fedorenko</div>
+        </div>
       </div>
     </section>
     <section>
       <h2>In prep</h2>
       <div class="pub">
         <div class="meta"></div>
-        <div>Henry Arthur, Steven Piantadosi, Hope Kean, Andrea de Varda, Ev Fedorenko. <em>300 million trials to study mental arithmetic</em>.</div>
+        <div>
+          <div class="title">300 million trials to study mental arithmetic</div>
+          <div class="authors"><b>Henry Arthur</b>, Steven Piantadosi, Hope Kean, Andrea de Varda, Ev Fedorenko</div>
+        </div>
       </div>
     </section>
   </main>
