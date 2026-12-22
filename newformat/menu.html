@@ -7,7 +7,7 @@
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; }
@@ -39,10 +39,11 @@
   nav a:hover {
     opacity: 0.45;
   }
+  /* Deliberately off-grid, a little below the index */
   .links {
     position: absolute;
-    right: 4vw;
-    bottom: 5vh;
+    right: 25vw;
+    bottom: 15vh;
     display: flex;
     gap: 1.4rem;
   }
@@ -50,8 +51,11 @@
     text-decoration: none;
     cursor: inherit;
     color: inherit;
-    font-size: 0.85rem;
-    opacity: 0.6;
+    font-family: "Reenie Beanie", cursive;
+    font-size: 1.6rem;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0.75;
   }
   .links a:hover {
     opacity: 1;
