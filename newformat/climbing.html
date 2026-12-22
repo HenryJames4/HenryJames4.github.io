@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; height: 100%; }
+  body { margin: 0; }
   body {
     background: #e2e2e1;
     cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="6" fill="%23ff3602"/></svg>') 7 7, auto;
@@ -18,10 +18,52 @@
     font-family: "Crimson Text", serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
-    height: 100vh;
+  }
+  /* Positions are in % of page width, so the layout scales as one piece */
+  main { position: relative; height: 232.4vw; overflow: hidden; }
+  img {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1vw);
+    width: calc(var(--w) * 1%);
+    height: auto;
+  }
+  /* Phones: one loose column, since the scatter would be too small */
+  @media (max-width: 700px) {
+    main { height: auto; }
+    img { position: static; display: block; width: 58%; margin: 0 0 3rem 0; }
+    img:nth-child(3n + 2) { margin-left: auto; }
+    img:nth-child(3n) { margin-left: 21%; }
+    img:nth-child(8), img:nth-child(15) { width: 100%; margin-left: 0; }
   }
 </style>
 </head>
 <body>
+  <main>
+    <img src="climb/12.jpg" width="1050" height="1400" style="--x:56;--y:0;--w:14" alt="Walking through a snowy forest" loading="lazy">
+    <img src="climb/06.jpg" width="1400" height="1050" style="--x:83;--y:0;--w:17" alt="View over the mountains" loading="lazy">
+    <img src="climb/07.jpg" width="1050" height="1400" style="--x:0;--y:12;--w:16" alt="Climbing a steep face" loading="lazy">
+    <img src="climb/05.jpg" width="1400" height="1050" style="--x:34;--y:24;--w:16" alt="Approaching through a rocky gully" loading="lazy">
+    <img src="climb/22.jpg" width="1400" height="1050" style="--x:34;--y:37.5;--w:16" alt="Crossing a gravel riverbed below the mountains" loading="lazy">
+    <img src="climb/10.jpg" width="934" height="1400" style="--x:72;--y:28;--w:13" alt="Climbing a blue and orange wall" loading="lazy">
+    <img src="climb/08.jpg" width="1050" height="1400" style="--x:87;--y:52;--w:13" alt="Climbing above the forest" loading="lazy">
+    <img src="climb/23.jpg" width="1408" height="1406" style="--x:0;--y:58;--w:48" alt="Climbing an overhanging face" loading="lazy">
+    <img src="climb/09.jpg" width="1400" height="1054" style="--x:64;--y:62;--w:17" alt="Hanging under a roof" loading="lazy">
+    <img src="climb/18.jpg" width="1400" height="1050" style="--x:64;--y:76.3;--w:17" alt="Carrying a crash pad down a desert road" loading="lazy">
+    <img src="climb/14.jpg" width="1050" height="1400" style="--x:86;--y:96;--w:14" alt="Walking up a snowfield" loading="lazy">
+    <img src="climb/17.jpg" width="1050" height="1400" style="--x:56;--y:98;--w:14" alt="Climbing an ice pillar" loading="lazy">
+    <img src="climb/01.jpg" width="1050" height="1400" style="--x:14;--y:116;--w:14" alt="Climber far below on a slab" loading="lazy">
+    <img src="climb/02.jpg" width="1050" height="1400" style="--x:35;--y:124;--w:12" alt="Rock edge against the sky" loading="lazy">
+    <img src="climb/24.jpg" width="2012" height="2400" style="--x:60;--y:128;--w:40" alt="Climbing an ice gully" loading="lazy">
+    <img src="climb/13.jpg" width="1050" height="1400" style="--x:0;--y:144;--w:17" alt="Leading a wide ice flow" loading="lazy">
+    <img src="climb/20.jpg" width="1050" height="1400" style="--x:36;--y:150;--w:14" alt="Ice climbing beside rock" loading="lazy">
+    <img src="climb/21.jpg" width="1050" height="1400" style="--x:36;--y:170.2;--w:14" alt="Ice climbing beside rock, further back" loading="lazy">
+    <img src="climb/04.jpg" width="1050" height="1400" style="--x:14;--y:178;--w:13" alt="Belay above the forest" loading="lazy">
+    <img src="climb/15.jpg" width="1050" height="1400" style="--x:72;--y:186;--w:14" alt="Climbing ice, seen from above" loading="lazy">
+    <img src="climb/19.jpg" width="1054" height="1400" style="--x:44;--y:200;--w:16" alt="Climbing under a dark roof" loading="lazy">
+    <img src="climb/03.jpg" width="1400" height="1050" style="--x:0;--y:206;--w:17" alt="Bouldering in the woods" loading="lazy">
+    <img src="climb/16.jpg" width="1050" height="1400" style="--x:86;--y:212;--w:14" alt="On a ledge high above the valley" loading="lazy">
+    <img src="climb/11.jpg" width="1064" height="1400" style="--x:24;--y:214;--w:14" alt="Ice climbing between two walls" loading="lazy">
+  </main>
 </body>
 </html>
