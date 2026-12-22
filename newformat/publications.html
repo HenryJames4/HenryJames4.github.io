@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications – Henry Arthur</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e2e2e1;
+    min-height: 100vh;
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="6" fill="%23ff3602"/></svg>') 7 7, auto;
+    color: #2a2a28;
+    font-family: "Crimson Text", serif;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Same left edge as the index */
+  main {
+    margin-left: 12vw;
+    padding: 28vh 2rem 4rem 0;
+    max-width: 40rem;
+  }
+  section + section { margin-top: 2.4rem; }
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin: 0 0 0.6rem;
+  }
+  .pub {
+    display: grid;
+    grid-template-columns: 8em 1fr;
+    gap: 1rem;
+    margin: 0;
+  }
+  .meta { font-size: 0.9rem; opacity: 0.65; }
+  .meta span { display: block; }
+  a { color: inherit; text-decoration: none; cursor: inherit; }
+  a:hover { opacity: 0.45; }
+  @media (max-width: 600px) {
+    .pub { grid-template-columns: 1fr; gap: 0.1rem; }
+    .meta span { display: inline; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <section>
+      <h2>Peer reviewed</h2>
+      <div class="pub">
+        <div class="meta">EMNLP Findings <span>2026</span></div>
+        <div>Henry Arthur. <a href="https://aclanthology.org/2026.findings-emnlp.531/" target="_blank" rel="noopener"><em>Thinking effort aligns between humans and reasoning models in abductive reasoning</em></a>.</div>
+      </div>
+    </section>
+    <section>
+      <h2>In review</h2>
+      <div class="pub">
+        <div class="meta">PNAS</div>
+        <div>Andrea de Varda, Henry Arthur, Andrew Lampinen, Ev Fedorenko. <em>Frontier AI models are diverging from human thinking</em>.</div>
+      </div>
+    </section>
+    <section>
+      <h2>In prep</h2>
+      <div class="pub">
+        <div class="meta"></div>
+        <div>Henry Arthur, Steven Piantadosi, Hope Kean, Andrea de Varda, Ev Fedorenko. <em>300 million trials to study mental arithmetic</em>.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
