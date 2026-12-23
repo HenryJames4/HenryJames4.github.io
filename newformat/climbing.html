@@ -30,15 +30,27 @@
   }
   /* Phones: one loose column, since the scatter would be too small */
   @media (max-width: 700px) {
-    main { height: auto; }
+    main { height: auto; padding-top: 14vh; }
     img { position: static; display: block; width: 58%; margin: 0 0 3rem 0; }
     img:nth-child(3n + 2) { margin-left: auto; }
     img:nth-child(3n) { margin-left: 21%; }
     img:nth-child(8), img:nth-child(15) { width: 100%; margin-left: 0; }
   }
+  .back {
+    position: absolute;
+    left: 12vw;
+    top: 6vh;
+    color: inherit;
+    cursor: inherit;
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.6;
+  }
+  .back:hover { opacity: 1; }
 </style>
 </head>
 <body>
+  <a class="back" href="life.html">&larr; back</a>
   <main>
     <img src="climb/12.jpg" width="1050" height="1400" style="--x:56;--y:0;--w:14" alt="Walking through a snowy forest" loading="lazy">
     <img src="climb/06.jpg" width="1400" height="1050" style="--x:83;--y:0;--w:17" alt="View over the mountains" loading="lazy">
