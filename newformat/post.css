@@ -26,6 +26,7 @@ h1 {
   grid-area: 1 / 2;
   writing-mode: vertical-rl;
   text-orientation: sideways;
+  white-space: nowrap;
   font-size: 1.05rem;
   font-weight: 400;
   line-height: 1.3;

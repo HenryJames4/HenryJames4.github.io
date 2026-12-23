@@ -34,6 +34,8 @@
     text-decoration: none;
   }
   a:hover { opacity: 0.45; }
+  /* Titles stay on one line, except on phones where they can't fit */
+  @media (min-width: 700px) { p { white-space: nowrap; } }
   .back {
     position: absolute;
     left: 4vw;
