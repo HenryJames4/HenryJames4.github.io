@@ -37,14 +37,15 @@
     hyphenate-limit-chars: 8 4 4;
   }
   section { display: none; max-width: 30rem; scroll-margin-top: 100vh; }
-  section:target { display: block; animation: appear 0.4s; }
+  section:target, #about { display: block; animation: appear 0.4s; }
+  /* About shows until another section is opened */
+  main:has(section:target:not(#about)) #about { display: none; }
   @keyframes appear { from { opacity: 0; } }
 
   footer { display: flex; padding: 0 0 6vh 4vw; line-height: 1.2; }
   nav, .links { display: flex; flex-direction: column; align-items: flex-start; }
   nav { width: 21vw; }
   /* Marks the open section in the index */
-  body:has(#about:target) nav a[href="#about"],
   body:has(#blog:target) nav a[href="#blog"],
   body:has(#publications:target) nav a[href="#publications"],
   body:has(#life:target) nav a[href="#life"] { opacity: 0.45; }
@@ -131,7 +132,6 @@
   </main>
   <footer>
     <nav>
-      <a href="#about">About</a>
       <a href="#blog">Blog</a>
       <a href="#publications">Publications</a>
       <a href="#life">Life</a>
@@ -141,5 +141,14 @@
       <a href="https://www.linkedin.com/in/henry-arthur/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </footer>
+  <script>
+    // Clicking the open section again goes back to About
+    document.querySelector('nav').onclick = e => {
+      if (e.target.hash && e.target.hash === location.hash) {
+        e.preventDefault();
+        location.hash = '';
+      }
+    };
+  </script>
 </body>
 </html>
