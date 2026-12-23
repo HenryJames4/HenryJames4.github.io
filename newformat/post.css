@@ -10,10 +10,10 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-/* Same left edge as the index */
+/* Starts exactly where the blog titles do on the index */
 main {
-  margin-left: 12vw;
-  padding: 28vh 2rem 4rem 0;
+  margin-left: 4vw;
+  padding: 12vh 2rem 4rem 0;
   display: grid;
   grid-template-columns: minmax(0, 31rem) auto;
   column-gap: clamp(1rem, 4vw, 4rem);
