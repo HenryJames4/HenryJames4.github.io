@@ -37,9 +37,9 @@
     hyphenate-limit-chars: 8 4 4;
   }
   section { display: none; max-width: 30rem; scroll-margin-top: 100vh; }
-  section:target, #about { display: block; animation: appear 0.4s; }
+  section:target, section:has(:target), #about { display: block; animation: appear 0.4s; }
   /* About shows until another section is opened */
-  main:has(section:target:not(#about)) #about { display: none; }
+  main:has(:target:not(#about)) #about { display: none; }
   @keyframes appear { from { opacity: 0; } }
 
   footer { display: flex; padding: 0 0 6vh 4vw; line-height: 1.2; }
@@ -48,7 +48,10 @@
   /* Marks the open section in the index */
   body:has(#blog:target) nav a[href="#blog"],
   body:has(#publications:target) nav a[href="#publications"],
-  body:has(#life:target) nav a[href="#life"] { opacity: 0.45; }
+  body:has(#life:target, #life :target) nav a[href="#life"],
+  body:has(#climbing:target) .list a[href="#climbing"],
+  body:has(#furniture:target) .list a[href="#furniture"],
+  body:has(#other:target) .list a[href="#other"] { opacity: 0.45; }
 
   p { margin: 0 0 1rem; }
   #about a {
@@ -59,6 +62,28 @@
   }
   #blog { max-width: 40rem; }
   .list { display: flex; gap: 2rem; }
+
+  #life { max-width: none; }
+  .gallery { display: none; scroll-margin-top: 100vh; }
+  .gallery:target {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 6.5rem);
+    max-width: 52rem;
+    margin-top: 1.5rem;
+    animation: appear 0.4s;
+  }
+  .gallery img { display: block; width: 100%; aspect-ratio: 1; }
+  dialog {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    padding: 5vh 4vw;
+    border: 0;
+    background: #e2e2e1;
+    cursor: inherit;
+  }
+  dialog img { width: 100%; height: 100%; object-fit: contain; }
 
   #publications { max-width: 44rem; }
   .group + .group { margin-top: 1.6rem; }
@@ -75,6 +100,7 @@
 
   @media (max-width: 700px) {
     nav { width: 46vw; }
+    .gallery:target { grid-template-columns: repeat(4, 1fr); }
     .pub { grid-template-columns: 1fr; gap: 0.1rem; }
     .meta span { display: inline; }
   }
@@ -124,9 +150,45 @@
     </section>
     <section id="life">
       <div class="list">
-        <a href="climbing.html">climbing</a>
-        <a href="furniture.html">furniture</a>
-        <a href="other.html">other</a>
+        <a href="#climbing">climbing</a>
+        <a href="#furniture">furniture</a>
+        <a href="#other">other</a>
+      </div>
+      <div class="gallery" id="climbing">
+        <a href="climb/12.jpg"><img src="climb/thumb/12.jpg" alt="Walking through a snowy forest" loading="lazy"></a>
+        <a href="climb/06.jpg"><img src="climb/thumb/06.jpg" alt="View over the mountains" loading="lazy"></a>
+        <a href="climb/07.jpg"><img src="climb/thumb/07.jpg" alt="Climbing a steep face" loading="lazy"></a>
+        <a href="climb/05.jpg"><img src="climb/thumb/05.jpg" alt="Approaching through a rocky gully" loading="lazy"></a>
+        <a href="climb/22.jpg"><img src="climb/thumb/22.jpg" alt="Crossing a gravel riverbed below the mountains" loading="lazy"></a>
+        <a href="climb/10.jpg"><img src="climb/thumb/10.jpg" alt="Climbing a blue and orange wall" loading="lazy"></a>
+        <a href="climb/08.jpg"><img src="climb/thumb/08.jpg" alt="Climbing above the forest" loading="lazy"></a>
+        <a href="climb/23.jpg"><img src="climb/thumb/23.jpg" alt="Climbing an overhanging face" loading="lazy"></a>
+        <a href="climb/09.jpg"><img src="climb/thumb/09.jpg" alt="Hanging under a roof" loading="lazy"></a>
+        <a href="climb/18.jpg"><img src="climb/thumb/18.jpg" alt="Carrying a crash pad down a desert road" loading="lazy"></a>
+        <a href="climb/14.jpg"><img src="climb/thumb/14.jpg" alt="Walking up a snowfield" loading="lazy"></a>
+        <a href="climb/17.jpg"><img src="climb/thumb/17.jpg" alt="Climbing an ice pillar" loading="lazy"></a>
+        <a href="climb/01.jpg"><img src="climb/thumb/01.jpg" alt="Climber far below on a slab" loading="lazy"></a>
+        <a href="climb/02.jpg"><img src="climb/thumb/02.jpg" alt="Rock edge against the sky" loading="lazy"></a>
+        <a href="climb/24.jpg"><img src="climb/thumb/24.jpg" alt="Climbing an ice gully" loading="lazy"></a>
+        <a href="climb/13.jpg"><img src="climb/thumb/13.jpg" alt="Leading a wide ice flow" loading="lazy"></a>
+        <a href="climb/20.jpg"><img src="climb/thumb/20.jpg" alt="Ice climbing beside rock" loading="lazy"></a>
+        <a href="climb/21.jpg"><img src="climb/thumb/21.jpg" alt="Ice climbing beside rock, further back" loading="lazy"></a>
+        <a href="climb/04.jpg"><img src="climb/thumb/04.jpg" alt="Belay above the forest" loading="lazy"></a>
+        <a href="climb/15.jpg"><img src="climb/thumb/15.jpg" alt="Climbing ice, seen from above" loading="lazy"></a>
+        <a href="climb/19.jpg"><img src="climb/thumb/19.jpg" alt="Climbing under a dark roof" loading="lazy"></a>
+        <a href="climb/03.jpg"><img src="climb/thumb/03.jpg" alt="Bouldering in the woods" loading="lazy"></a>
+        <a href="climb/16.jpg"><img src="climb/thumb/16.jpg" alt="On a ledge high above the valley" loading="lazy"></a>
+        <a href="climb/11.jpg"><img src="climb/thumb/11.jpg" alt="Ice climbing between two walls" loading="lazy"></a>
+      </div>
+      <div class="gallery" id="furniture">
+        <a href="furn/stool-walnut-3.jpg"><img src="furn/thumb/stool-walnut-3.jpg" alt="Stool in walnut" loading="lazy"></a>
+        <a href="furn/stool-walnut-1.jpg"><img src="furn/thumb/stool-walnut-1.jpg" alt="Stool in walnut" loading="lazy"></a>
+        <a href="furn/stool-walnut-2.jpg"><img src="furn/thumb/stool-walnut-2.jpg" alt="Stool in walnut" loading="lazy"></a>
+        <a href="furn/cord-oak-1.jpg"><img src="furn/thumb/cord-oak-1.jpg" alt="Danish cord in white oak" loading="lazy"></a>
+        <a href="furn/cord-oak-2.jpg"><img src="furn/thumb/cord-oak-2.jpg" alt="Danish cord in walnut" loading="lazy"></a>
+        <a href="furn/cord-walnut-1.jpg"><img src="furn/thumb/cord-walnut-1.jpg" alt="Danish cord in walnut" loading="lazy"></a>
+      </div>
+      <div class="gallery" id="other">
       </div>
     </section>
   </main>
@@ -141,7 +203,18 @@
       <a href="https://www.linkedin.com/in/henry-arthur/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </footer>
+  <dialog><img alt=""></dialog>
   <script>
+    // Clicking a photo enlarges it, clicking again closes it
+    const large = document.querySelector('dialog');
+    document.querySelectorAll('.gallery a').forEach(a => a.onclick = e => {
+      e.preventDefault();
+      large.firstChild.src = a.href;
+      large.firstChild.alt = a.firstChild.alt;
+      large.showModal();
+    });
+    large.onclick = () => large.close();
+
     // Clicking the open section again goes back to About
     document.querySelector('nav').onclick = e => {
       if (e.target.hash && e.target.hash === location.hash) {
