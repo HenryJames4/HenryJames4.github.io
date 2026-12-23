@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #e2e2e1;
+  min-height: 100vh;
+  cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="6" fill="%23ff3602"/></svg>') 7 7, auto;
+  color: #2a2a28;
+  font-family: "Crimson Text", serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+/* Same left edge as the index */
+main {
+  margin-left: 12vw;
+  padding: 28vh 2rem 4rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) auto;
+  column-gap: clamp(1rem, 4vw, 4rem);
+  align-items: start;
+  justify-content: start;
+}
+article { grid-area: 1 / 1; text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+/* Title runs down the right side of the article */
+h1 {
+  grid-area: 1 / 2;
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0.3rem 0 0;
+}
+/* Lighter than the font's own semi-bold */
+strong { font-weight: 400; -webkit-text-stroke: 0.2px; }
+p { margin: 0 0 1.2rem; }
+a {
+  color: inherit;
+  cursor: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(42, 42, 40, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { opacity: 0.45; }
+.back {
+  position: absolute;
+  left: 12vw;
+  top: 6vh;
+  color: inherit;
+  cursor: inherit;
+  text-decoration: none;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+.back:hover { opacity: 1; }
