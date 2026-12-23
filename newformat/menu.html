@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; height: 100%; }
+  body { margin: 0; }
   body {
     background: #e2e2e1;
     cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="6" fill="%23ff3602"/></svg>') 7 7, auto;
@@ -18,97 +18,68 @@
     font-family: "Crimson Text", serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
-    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.95rem;
+    line-height: 1.3;
   }
   a { color: inherit; cursor: inherit; text-decoration: none; }
   a:hover { opacity: 0.45; }
-  /* The index never moves, only the section beside it changes */
-  nav {
-    position: fixed;
-    z-index: 1;
-    left: 12vw;
-    top: 57vh;
-    display: flex;
-    flex-direction: column;
-    font-size: 1.05rem;
-    line-height: 1.4;
-  }
+
+  /* Content at the top, index always at the bottom */
   main {
-    margin-left: 32vw;
-    padding: 6vh 2rem 22vh 0;
-    height: 100vh;
-    max-width: 44rem;
-    display: flex;
-    flex-direction: column;
-    font-size: 1.05rem;
-    line-height: 1.4;
+    flex: 1;
+    padding: 12vh 2rem 4rem 4vw;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 8 4 4;
   }
-  /* Sections start level with the index, long ones slide up to fit */
-  main::before { content: ""; flex: 0 1 51vh; }
-  section { display: none; flex-shrink: 0; scroll-margin-top: 100vh; }
+  section { display: none; max-width: 30rem; scroll-margin-top: 100vh; }
   section:target { display: block; animation: appear 0.4s; }
   @keyframes appear { from { opacity: 0; } }
+
+  footer { display: flex; padding: 0 0 6vh 4vw; line-height: 1.2; }
+  nav, .links { display: flex; flex-direction: column; align-items: flex-start; }
+  nav { width: 21vw; }
   /* Marks the open section in the index */
   body:has(#about:target) nav a[href="#about"],
   body:has(#blog:target) nav a[href="#blog"],
   body:has(#publications:target) nav a[href="#publications"],
   body:has(#life:target) nav a[href="#life"] { opacity: 0.45; }
 
-  p { margin: 0 0 1.2rem; }
-  #about { max-width: 34rem; }
+  p { margin: 0 0 1rem; }
   #about a {
     text-decoration: underline;
     text-decoration-color: rgba(42, 42, 40, 0.3);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
-  .list { display: flex; gap: 2.5rem; }
+  #blog { max-width: 40rem; }
+  .list { display: flex; gap: 2rem; }
 
-  .group + .group { margin-top: 1.8rem; }
-  h2 { font-size: 1.05rem; font-weight: 400; margin: 0 0 0.5rem; }
+  #publications { max-width: 44rem; }
+  .group + .group { margin-top: 1.6rem; }
+  h2 { font-size: inherit; font-weight: 400; margin: 0 0 0.4rem; }
   .pub {
     display: grid;
-    grid-template-columns: 8em 1fr;
+    grid-template-columns: 7.5em 1fr;
     gap: 1rem;
     align-items: baseline;
   }
-  .title { line-height: 1.3; }
-  .authors { font-size: 0.85rem; margin-top: 0.2rem; }
-  .meta { font-size: 0.85rem; opacity: 0.65; }
+  .authors { font-size: 0.8rem; margin-top: 0.15rem; }
+  .meta { font-size: 0.8rem; opacity: 0.65; text-align: left; }
   .meta span { display: block; }
 
-  /* Deliberately off-grid, a little below the index */
-  .links {
-    position: absolute;
-    z-index: 1;
-    right: 25vw;
-    bottom: 15vh;
-    display: flex;
-    gap: 1.4rem;
-    font-size: 1.05rem;
-    white-space: nowrap;
-  }
-  .links a { opacity: 0.75; }
-  .links a:hover { opacity: 1; }
-
-  /* Phones: no room beside the index, so sections open below it */
   @media (max-width: 700px) {
-    nav { position: static; margin: 0 0 2.5rem 12vw; padding-top: 14vh; }
-    main { margin-left: 12vw; height: auto; padding: 0 2rem 0 0; }
-    main::before { display: none; }
-    .links { position: static; margin: 3rem 0 3rem 12vw; }
+    nav { width: 46vw; }
     .pub { grid-template-columns: 1fr; gap: 0.1rem; }
     .meta span { display: inline; }
   }
 </style>
 </head>
 <body>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#blog">Blog</a>
-    <a href="#publications">Publications</a>
-    <a href="#life">Life</a>
-  </nav>
   <main>
     <section id="about">
       <p>I'm a master's student at the Center for Mind/Brain Sciences in Trento and a researcher at MIT, working in the <a href="https://www.evlab.mit.edu/" target="_blank" rel="noopener">EvLab</a> with <a href="https://scholar.google.com/citations?user=Iwm9mC0AAAAJ&hl=it" target="_blank" rel="noopener">Andrea de Varda</a>, <a href="https://scholar.google.com/citations?user=w0NfsHsAAAAJ&hl=en" target="_blank" rel="noopener">Hope Kean</a> and <a href="https://scholar.google.com/citations?user=1CgET20AAAAJ&hl=en" target="_blank" rel="noopener">Evelina Fedorenko</a>.</p>
@@ -158,9 +129,17 @@
       </div>
     </section>
   </main>
-  <div class="links">
-    <a href="https://scholar.google.com/citations?user=1kKAQEwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-    <a href="https://www.linkedin.com/in/henry-arthur/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
+  <footer>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#blog">Blog</a>
+      <a href="#publications">Publications</a>
+      <a href="#life">Life</a>
+    </nav>
+    <div class="links">
+      <a href="https://scholar.google.com/citations?user=1kKAQEwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/henry-arthur/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
 </body>
 </html>

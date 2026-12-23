@@ -6,7 +6,7 @@ body {
   cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="6" fill="%23ff3602"/></svg>') 7 7, auto;
   color: #2a2a28;
   font-family: "Crimson Text", serif;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -15,7 +15,7 @@ main {
   margin-left: 12vw;
   padding: 28vh 2rem 4rem 0;
   display: grid;
-  grid-template-columns: minmax(0, 34rem) auto;
+  grid-template-columns: minmax(0, 31rem) auto;
   column-gap: clamp(1rem, 4vw, 4rem);
   align-items: start;
   justify-content: start;
@@ -27,12 +27,12 @@ h1 {
   writing-mode: vertical-rl;
   text-orientation: sideways;
   white-space: nowrap;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 400;
   line-height: 1.3;
-  margin: 2.85rem 0 0; /* clears the date, so it starts with the first paragraph */
+  margin: 2.7rem 0 0; /* clears the date, so it starts with the first paragraph */
 }
-time { display: block; font-size: 0.9rem; opacity: 0.6; margin-bottom: 1.2rem; }
+time { display: block; font-size: 0.8rem; opacity: 0.6; margin-bottom: 1.2rem; }
 /* Lighter than the font's own semi-bold */
 strong { font-weight: 400; -webkit-text-stroke: 0.2px; }
 p { margin: 0 0 1.2rem; }
